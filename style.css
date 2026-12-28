@@ -91,13 +91,9 @@ header {
 }
 
 .menu-icon {
-    display: none;
-    flex-direction: column;
-    gap: 6px;
-    cursor: pointer;
-    padding: 8px;
+    display: flex;
+    order: 1;
 }
-
 .menu-icon span {
     width: 28px;
     height: 3px;
@@ -114,70 +110,44 @@ header {
     .navbar {
         height: 75px;
         padding: 0 20px;
+        display: flex;
         justify-content: space-between;
+        align-items: center;
     }
 
-    /* Show hamburger */
+    /* Logo on LEFT */
+    .logo {
+        order: 1;
+    }
 
+    /* Three lines on RIGHT */
     .menu-icon {
         display: flex;
-        order: -1;
+        order: 2;
     }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    /* Hide desktop button */
 
     .nav-btn {
         display: none;
     }
 
-    /* Vertical dropdown menu */
-
     .nav-links {
         position: absolute;
         top: 75px;
         left: 0;
-
         width: 100%;
         background: #101426;
-
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 0;
-
         max-height: 0;
         overflow: hidden;
-
         transition: max-height 0.4s ease;
-        border-bottom: 1px solid #262c43;
     }
-
-    .nav-links li {
-        width: 100%;
-        text-align: center;
-    }
-
-    .nav-links a {
-        display: block;
-        padding: 16px;
-        font-size: 15px;
-    }
-
-    .nav-links a:hover {
-        background: #1b2037;
-    }
-
-    /* Open menu when clicked */
 
     #menu-toggle:checked ~ .nav-links {
         max-height: 350px;
     }
-
-    /* Animate hamburger into X */
 
     #menu-toggle:checked + .menu-icon span:nth-child(1) {
         transform: translateY(9px) rotate(45deg);
@@ -190,7 +160,6 @@ header {
     #menu-toggle:checked + .menu-icon span:nth-child(3) {
         transform: translateY(-9px) rotate(-45deg);
     }
-
 }
 
 /* HOME */
